@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Beacon is a Java 11 dynamic DNS updater that syncs a UniFi UDM's WAN uplink IP with AWS Route 53 DNS records, and optionally updates NextDNS linked IP. It runs as a self-contained Jetty web server with Quartz-scheduled jobs.
+Beacon is a Java 21 dynamic DNS updater that syncs a UniFi UDM's WAN uplink IP with AWS Route 53 DNS records, and optionally updates NextDNS linked IP. It runs as a self-contained Jetty web server with Quartz-scheduled jobs.
 
 ## Build & Run
 
-The build requires JDK 21+ but compiles with `--release 11`, so the resulting JAR runs on a Java 11+ runtime. The `maven-enforcer-plugin` fails the build on an older JDK, or if any runtime dependency ships bytecode newer than Java 11.
+The build requires JDK 21+ and compiles with `--release 21` (Jetty 12 needs at least 17), so the resulting JAR needs a Java 21+ runtime. The `maven-enforcer-plugin` fails the build on an older JDK, or if any runtime dependency ships bytecode newer than Java 21.
 
 ```bash
 # Build (compiles, runs tests, checkstyle, PMD, and produces fat JAR in dist/)
@@ -35,7 +35,7 @@ mvn versions:display-plugin-updates
 - **Config**: Typesafe Config (HOCON) — base config in `src/main/resources/application.conf`, overridden at runtime via `-Dconfig.file`; boot package is `com.kolich.beacon`
 - **Scheduling**: Quartz scheduler runs `BeaconJob` on a cron schedule to poll UDM and update Route 53/NextDNS
 - **Templating**: FreeMarker templates in `src/main/webapp/templates/`; rendered with `curacao-freemarker` (`FreeMarkerContentRenderer` extends `AbstractFreeMarkerContentRenderer`). Start every `FreeMarkerContent` from `BeaconFreeMarkerContent` (not curacao's `new FreeMarkerContent.Builder(...)`): `newHtmlBuilder(...)` and `newXmlBuilder(...)` add `HtmlMinifier` + `HtmlCompressor`; `newBuilder(template, mediaType[, status])` adds no transformers
-- **Entry point**: `com.kolich.beacon.Application` — builds the Jetty server with curacao-jetty11-server's `CuracaoJettyServer.Builder`, context path `/beacon`; components read the webapp base resource from the `CuracaoJettyServer.BASE_RESOURCE_CONTEXT_ATTRIBUTE` context attribute
+- **Entry point**: `com.kolich.beacon.Application` — builds the Jetty 12 (EE11) server with curacao-jetty12-server's `CuracaoJettyServer.Builder`, context path `/beacon`; components read the webapp base resource from the `CuracaoJettyServer.BASE_RESOURCE_CONTEXT_ATTRIBUTE` context attribute
 
 ### Key Component Packages
 

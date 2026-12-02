@@ -27,7 +27,7 @@
 package com.kolich.beacon;
 
 import com.kolich.buildversion.BuildVersion;
-import curacao.jetty11.CuracaoJettyServer;
+import curacao.jetty12.CuracaoJettyServer;
 import org.eclipse.jetty.server.Server;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

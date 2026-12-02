@@ -16,11 +16,19 @@
 
     <properties>
         <!--
-            Beacon still targets Java 11 (kolich-parent defaults to 21): the release javac compiles for,
-            the source level PMD analyzes, and the newest bytecode the enforcer lets a shipped dependency
-            carry.
+            The release javac compiles for, the source level PMD analyzes, and the newest bytecode the
+            enforcer lets a shipped dependency carry. kolich-parent already defaults to 21; stated here
+            so the target is explicit. Jetty 12 needs at least 17.
         -->
-        <project.java-release.version>11</project.java-release.version>
+        <project.java-release.version>21</project.java-release.version>
+
+        <!--
+            Overrides of versions kolich-parent manages, so that its inherited dependencyManagement
+            resolves to these instead. Same as Espresso, Kona and Onyx: Jetty 12 is not a drop-in for
+            Jetty 11, it needs the EE11 artifacts below, and kolich-parent still manages Jetty 11 for its
+            other consumers.
+        -->
+        <jetty.version>12.1.15</jetty.version>
     </properties>
 
     <issueManagement>
@@ -69,15 +77,19 @@
         </dependency>
         <dependency>
             <groupId>curacao</groupId>
+            <artifactId>curacao-servlet-jakarta</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>curacao</groupId>
+            <artifactId>curacao-jetty12-server</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>curacao</groupId>
             <artifactId>curacao-jackson</artifactId>
         </dependency>
         <dependency>
             <groupId>curacao</groupId>
             <artifactId>curacao-freemarker</artifactId>
-        </dependency>
-        <dependency>
-            <groupId>curacao</groupId>
-            <artifactId>curacao-jetty11-server</artifactId>
         </dependency>
         <dependency>
             <groupId>com.kolich</groupId>
@@ -88,9 +100,16 @@
             <groupId>org.eclipse.jetty</groupId>
             <artifactId>jetty-server</artifactId>
         </dependency>
+        <!--
+            Jetty 12 moved the servlet container out of core into one module per Servlet
+            specification; EE11 is the Servlet 6.1 one, which is what curacao-servlet-jakarta
+            is built against. These carry their own version because kolich-parent's
+            dependencyManagement only knows the Jetty 11 artifact names.
+        -->
         <dependency>
-            <groupId>org.eclipse.jetty</groupId>
-            <artifactId>jetty-servlets</artifactId>
+            <groupId>org.eclipse.jetty.ee11</groupId>
+            <artifactId>jetty-ee11-servlet</artifactId>
+            <version>${jetty.version}</version>
         </dependency>
 
         <dependency>
@@ -378,8 +397,17 @@
                                 </filter>
                             </filters>
                             <transformers>
+                                <!-- Jetty 12 registers implementations via ServiceLoader. -->
+                                <transformer implementation="org.apache.maven.plugins.shade.resource.ServicesResourceTransformer"/>
                                 <transformer implementation="org.apache.maven.plugins.shade.resource.ManifestResourceTransformer">
                                     <mainClass>com.kolich.beacon.Application</mainClass>
+                                    <manifestEntries>
+                                        <!--
+                                            Dependencies ship Java version specific classes under META-INF/versions/,
+                                            which the JVM only loads from a JAR declared multi-release.
+                                        -->
+                                        <Multi-Release>true</Multi-Release>
+                                    </manifestEntries>
                                 </transformer>
                             </transformers>
                             <shadedArtifactAttached>true</shadedArtifactAttached>
