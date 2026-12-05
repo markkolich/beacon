@@ -4,11 +4,11 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Beacon is a Java 21 dynamic DNS updater that syncs a UniFi UDM's WAN uplink IP with AWS Route 53 DNS records, and optionally updates NextDNS linked IP. It runs as a self-contained Jetty web server with Quartz-scheduled jobs.
+Beacon is a Java 25 dynamic DNS updater that syncs a UniFi UDM's WAN uplink IP with AWS Route 53 DNS records, and optionally updates NextDNS linked IP. It runs as a self-contained Jetty web server with Quartz-scheduled jobs.
 
 ## Build & Run
 
-The build requires JDK 21+ and compiles with `--release 21` (Jetty 12 needs at least 17), so the resulting JAR needs a Java 21+ runtime. The `maven-enforcer-plugin` fails the build on an older JDK, or if any runtime dependency ships bytecode newer than Java 21.
+The build requires JDK 25+ and compiles with `--release 25`, so the resulting JAR needs a Java 25+ runtime. The `maven-enforcer-plugin` fails the build on an older JDK, or if any runtime dependency ships bytecode newer than Java 25.
 
 ```bash
 # Build (compiles, runs tests, checkstyle, PMD, and produces fat JAR in dist/)
