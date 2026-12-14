@@ -47,6 +47,7 @@ import org.asynchttpclient.netty.ssl.JsseSslEngineFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
+import javax.annotation.Nullable;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLEngine;
 import javax.net.ssl.TrustManager;
@@ -93,6 +94,7 @@ public final class BeaconUdmClient implements UdmClient, ComponentDestroyable {
         asyncHttpClient_ = asyncHttpClient(buildAsyncHttpClientConfig());
     }
 
+    @Nullable
     @Override
     public String getJwtAuthToken(
             final String username,
@@ -140,6 +142,7 @@ public final class BeaconUdmClient implements UdmClient, ComponentDestroyable {
         }
     }
 
+    @Nullable
     @Override
     public String getUdmUplinkIp(
             final String jwtAuthToken) {
@@ -178,6 +181,11 @@ public final class BeaconUdmClient implements UdmClient, ComponentDestroyable {
             LOG.error("Failed to get UDM uplink controller IP.", e);
             return null;
         }
+    }
+
+    @Override
+    public void destroy() throws Exception {
+        asyncHttpClient_.close();
     }
 
     private AsyncHttpClientConfig buildAsyncHttpClientConfig() throws Exception {
@@ -233,6 +241,7 @@ public final class BeaconUdmClient implements UdmClient, ComponentDestroyable {
                 // No-op, intentional.
             }
 
+            @Nullable
             @Override
             public X509Certificate[] getAcceptedIssuers() {
                 return null;
@@ -249,11 +258,6 @@ public final class BeaconUdmClient implements UdmClient, ComponentDestroyable {
                 // client carry cookies from one request (or job run) over to the next.
                 .setCookieStore(null)
                 .build();
-    }
-
-    @Override
-    public void destroy() throws Exception {
-        asyncHttpClient_.close();
     }
 
 }

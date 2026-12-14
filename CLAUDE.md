@@ -61,3 +61,16 @@ The build enforces strict Checkstyle and PMD rules that **fail the build** on vi
 - **All source files require the MIT license header** (enforced by Checkstyle with the rules in kolich-build-config, from kolich-parent)
 - **Banned imports**: `java.util.logging.*` (use SLF4J), `commons-lang` without `3`, `commons-collections` without `4`, `com.google.common.base.Charsets/Optional`
 - Tests run in `America/Los_Angeles` timezone
+
+The style these rules enforce, and the parts no rule can check, are written down in `CODESTYLE.md` at the
+root of kolich-parent: read it before writing new code. Since kolich-parent 1.4.0 the rules also require:
+
+- **Public, protected and package-private methods before private ones**
+- **Fields assigned in a constructor** rather than where they are declared
+- **A method that can return null is annotated `@Nullable`** (`javax.annotation.Nullable`, from jsr305), placed before `@Override`
+- **Javadoc in prose**, without `@param` or `@return` tags
+- **Streams collected with Guava's immutable collectors** (never `Collectors.toList()` or `Stream.toList()`); collections are Guava `Immutable*` wherever possible, `Lists.newArrayList()` / `Maps.newHashMap()` / `Sets.newHashSet()` otherwise
+- **An empty line after a block's closing brace**, and each call of a broken chain on its own line
+- **`final` on interface method parameters**; imports grouped and sorted
+- **Test method names end in `Test`**
+- **Files of at most 500 lines**
