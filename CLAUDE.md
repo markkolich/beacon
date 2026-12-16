@@ -15,7 +15,7 @@ The build requires JDK 25+ and compiles with `--release 25`, so the resulting JA
 mvn clean package
 
 # Run
-java -Dconfig.file=~/beacon-dev.conf -jar dist/beacon-0.1-runnable.jar
+java -Dconfig.file=~/.config/beacon/beacon-dev.conf -jar dist/beacon-0.1-runnable.jar
 
 # Run tests only
 mvn test

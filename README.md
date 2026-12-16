@@ -16,7 +16,7 @@ Once running, hit the tiny web-server at http://localhost:8080/beacon and enjoy!
 
 Beacon is configured with HOCON using [lightbend/config](https://github.com/lightbend/config).
 
-In development, you should create a `~/beacon-dev.conf` file with the following contents:
+In development, you should create a `~/.config/beacon/beacon-dev.conf` file with the following contents:
 
 ```hocon
 include "application"
