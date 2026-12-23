@@ -66,10 +66,10 @@ When running Beacon locally, specify your configuration file by passing a `-Dcon
 java -Dconfig.file=/path/to/your/beacon.conf -jar dist/beacon-0.1-runnable.jar
 ```
 
-## Licensing
+## License
 
-Copyright (c) 2026 <a href="https://mark.koli.ch">Mark S. Kolich</a>.
+Copyright (c) 2027 <a href="https://mark.koli.ch">Mark S. Kolich</a>
 
-All code in this project is freely available for use and redistribution under the <a href="http://opensource.org/comment/991">MIT License</a>.
+All code in this project is freely available for use and redistribution under the <a href="https://opensource.org/license/mit">MIT License</a>.
 
 See <a href="https://github.com/markkolich/beacon/blob/master/LICENSE">LICENSE</a> for details.
